@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>测测你的依恋类型</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fff3ec;
+    background: -webkit-linear-gradient(top, #fff8f1 0%, #ffe9e4 55%, #ffd9e2 100%);
+    background: linear-gradient(180deg, #fff8f1 0%, #ffe9e4 55%, #ffd9e2 100%);
+    color: #5c2e3e;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 34px 22px 40px; text-align: center; }
+  .kicker { font-size: 13px; letter-spacing: 4px; color: #c46a86; }
+  h1 { font-size: 36px; line-height: 1.3; margin-top: 12px; color: #6e2438; }
+  h1 .hl { color: #e7548a; }
+  .sub { margin-top: 14px; font-size: 15px; line-height: 1.7; color: #96606f; }
+  .moon { margin: 18px auto 4px; width: 54px; height: 54px; }
+  .progress { margin: 20px auto 0; max-width: 340px; }
+  .progress-text { font-size: 13px; color: #c46a86; letter-spacing: 2px; }
+  .bar { margin-top: 8px; height: 8px; border-radius: 4px; background: rgba(180,90,115,0.18); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; border-radius: 4px; background: #ff8fb3; -webkit-transition: width .35s ease; transition: width .35s ease; }
+  .qcard {
+    margin: 22px auto 0; max-width: 400px; text-align: left;
+    background: #fffdf9; color: #5c2e3e; border-radius: 22px; padding: 26px 22px 22px;
+    box-shadow: 0 14px 34px rgba(160,70,95,0.22);
+  }
+  .qtitle { font-size: 20px; font-weight: 700; line-height: 1.5; }
+  .opts { margin-top: 18px; }
+  .opt {
+    display: block; width: 100%; text-align: left; margin-top: 12px;
+    padding: 15px 16px; font-size: 16px; line-height: 1.5; color: #6e3a4a;
+    background: #fff1f3; border: 2px solid #f3ccd6; border-radius: 14px; cursor: pointer;
+    font-family: inherit;
+  }
+  .opt:active { background: #ffe3ee; border-color: #ff8fb3; }
+  .opt .letter { font-weight: 700; color: #d94f7e; margin-right: 8px; }
+  .foot { margin-top: 26px; font-size: 12px; line-height: 1.8; color: #b98a97; }
+  .overlay {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 20;
+    background: rgba(80,35,50,0.55); display: none; overflow-y: auto;
+    padding: 26px 18px 40px;
+  }
+  .overlay.show { display: block; }
+  .panel {
+    max-width: 400px; margin: 0 auto; background: #fffdf9; color: #5c2e3e;
+    border-radius: 26px; padding: 30px 24px 24px; text-align: center;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.4);
+  }
+  .r-kicker { font-size: 13px; letter-spacing: 3px; color: #c46a86; }
+  .r-name { margin-top: 10px; font-size: 38px; font-weight: 800; color: #b02a52; line-height: 1.25; }
+  .r-tag { margin-top: 10px; font-size: 16px; font-weight: 700; color: #d94f7e; }
+  .r-line { margin-top: 16px; font-size: 16px; line-height: 1.85; color: #7a4a58; }
+  .r-meta { margin-top: 18px; font-size: 14px; color: #c46a86; line-height: 1.9; }
+  .r-meta b { color: #b02a52; }
+  .btn {
+    display: block; width: 100%; margin-top: 14px; padding: 15px 10px;
+    font-size: 17px; font-weight: 700; border: none; border-radius: 999px; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-main { margin-top: 24px; background: #e7548a; color: #ffffff; box-shadow: 0 8px 20px rgba(231,84,138,0.4); }
+  .btn-sub { background: #ffe9ee; color: #b02a52; }
+  .btn-ghost { background: transparent; color: #c46a86; font-size: 15px; padding: 10px; }
+  .card-img { display: none; max-width: 400px; margin: 18px auto 0; border-radius: 18px; overflow: hidden; }
+  .card-img img { display: block; width: 100%; }
+  .toast {
+    position: fixed; left: 50%; bottom: 90px; z-index: 30;
+    -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: rgba(90,40,58,0.92); color: #fff; font-size: 14px;
+    padding: 11px 20px; border-radius: 999px; display: none; white-space: nowrap;
+  }
+  .toast.show { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    .bar-fill { -webkit-transition: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">恋 爱 心 理 测 试 · 6 道 题</div>
+    <h1>测测你的<span class="hl">依恋类型</span></h1>
+    <p class="sub">越喜欢一个人，你越会变成什么样<br>凭第一感觉选，看看你的恋爱模式</p>
+    <div class="moon" aria-hidden="true">
+      <svg viewBox="0 0 54 54" width="54" height="54"><path d="M27 46 C10 34 4 24 4 15 C4 7 10 3 16 3 C21 3 25 6 27 10 C29 6 33 3 38 3 C44 3 50 7 50 15 C50 24 44 34 27 46 Z" fill="#f27ba0"/></svg>
+    </div>
+    <div class="progress">
+      <div class="progress-text" id="progressText">第 1 / 6 题</div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qtitle" id="qTitle">他两小时没回消息，你会？</div>
+      <div class="opts" id="opts"></div>
+    </div>
+    <p class="foot">结果可以存成卡片发笔记，喊闺蜜来测测她是哪一型<br>仅供娱乐开心一下，不是心理诊断，不当真</p>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel">
+      <div class="r-kicker">你 的 依 恋 类 型 是</div>
+      <div class="r-name" id="rName">又爱又怕型</div>
+      <div class="r-tag" id="rTag">想靠近，又怕受伤</div>
+      <p class="r-line" id="rLine"></p>
+      <div class="r-meta">
+        关键词 <b id="rWord"></b><br>
+        你最需要的 <b id="rCharge"></b>
+      </div>
+      <button type="button" class="btn btn-main" id="btnPost">发笔记晒我的依恋类型</button>
+      <button type="button" class="btn btn-sub" id="btnSave">保存结果卡到相册</button>
+      <button type="button" class="btn btn-ghost" id="btnAgain">再测一次</button>
+      <p class="foot" style="color:#c99aa6;margin-top:6px">仅供娱乐，不是心理诊断</p>
+    </div>
+    <div class="card-img" id="cardImgWrap"><img id="cardImg" alt="依恋类型结果卡"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="cardCanvas" width="900" height="1200" style="display:none"></canvas>
+  <script defer src="./app.js"></script>
+</body>
+</html>
